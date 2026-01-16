@@ -1,116 +1,116 @@
 # OAuth2 SDK for PHP - Otodom API
 
-## Wprowadzenie
+## Introduction
 
-Projekt ten ma na celu pomoc deweloperom w korzystaniu z Partner API (Otodom/OLX). SDK zapewnia kompleksowe narzędzia do zarządzania ogłoszeniami poprzez OAuth2 autoryzację.
+This project aims to help developers use the Partner API (Otodom/OLX). The SDK provides comprehensive tools for managing advertisements through OAuth2 authorization.
 
-## Zastosowane technologie
+## Technologies Used
 
-- **PHP 7.4+** - język programowania
-- **Guzzle HTTP 7.3+** - klient HTTP do komunikacji z API
-- **OAuth2 Client** - biblioteka do obsługi autoryzacji OAuth2
-- **PHP Data Structures (php-ds)** - struktury danych
-- **Docker** - konteneryzacja aplikacji
-- **PHPUnit 6.0+** - framework do testów jednostkowych
-- **Mockery** - biblioteka do mockowania w testach
-- **PSR-4** - standard autoloadingu
-- **Composer** - menedżer zależności PHP
+- **PHP 7.4+** - programming language
+- **Guzzle HTTP 7.3+** - HTTP client for API communication
+- **OAuth2 Client** - library for OAuth2 authorization handling
+- **PHP Data Structures (php-ds)** - data structures
+- **Docker** - application containerization
+- **PHPUnit 6.0+** - unit testing framework
+- **Mockery** - mocking library for tests
+- **PSR-4** - autoloading standard
+- **Composer** - PHP dependency manager
 
-## Wymagania
+## Requirements
 
-- PHP 7.4 lub nowszy
+- PHP 7.4 or newer
 - Composer
-- Docker (opcjonalnie, do uruchomienia lokalnego serwera)
-- Rozszerzenie PHP: `ext-json`
+- Docker (optional, for running local server)
+- PHP extension: `ext-json`
 
-## Instalacja
+## Installation
 
-1. Sklonuj repozytorium:
+1. Clone the repository:
 ```bash
 git clone <repository-url>
 cd demo_otodom-api
 ```
 
-2. Zainstaluj zależności:
+2. Install dependencies:
 ```bash
 composer install
 ```
 
-## Konfiguracja
+## Configuration
 
-### Utworzenie pliku konfiguracyjnego
+### Creating the Configuration File
 
-Konieczne jest utworzenie pliku `config.json` w głównym katalogu projektu. W repozytorium znajduje się plik `config.json.example`, który pokazuje strukturę konfiguracji. Usuń rozszerzenie `.example` z pliku i zmień wartości na własne.
+It is mandatory to create a `config.json` file in the root directory of the project. The repository contains a `config.json.example` file that shows the configuration structure. Remove the `.example` extension from the file and change the values to your own.
 
-Parametry konfiguracyjne:
+Configuration parameters:
 
-* `client_id` (wymagane): ID klienta OAuth2
-* `client_secret` (wymagane): Sekret klienta OAuth2
-* `api_key` (wymagane): Klucz API dostarczony przez OLX
-* `base_url` (opcjonalne): Bazowy URL serwera OAuth2. Pozostaw puste, aby użyć domyślnego serwera OLX
-* `oauth2_path` (opcjonalne): Ścieżka w URL wskazująca na zasoby OAuth2. Pozostaw puste, aby użyć domyślnej wartości dla OLX
-* `user_agent` (opcjonalne): Nazwa Twojego CRM
-* `code` (opcjonalne): Podczas inicjalizacji aplikacji musisz podać kod z przepływu OAuth2 Authorization Code Flow
+* `client_id` (required): OAuth2 client ID
+* `client_secret` (required): OAuth2 client secret
+* `api_key` (required): API key provided by OLX
+* `base_url` (optional): Base URL for the OAuth2 server. Leave empty to use the default OLX server
+* `oauth2_path` (optional): URL path pointing to OAuth2 resources. Leave empty to use the default value for OLX
+* `user_agent` (optional): Your CRM name
+* `code` (optional): When initializing the application, you must provide the code from the OAuth2 Authorization Code Flow
 
-### Uwaga: Nie zapomnij o kodzie
+### Note: Don't Forget the Code
 
-Podczas pierwszego uruchomienia projektu nie istnieje żaden `Token`. Z tego powodu plik konfiguracyjny musi zawierać pole `code` z kodem z przepływu OAuth2 Authorization Code Flow. Pamiętaj, że ten kod jest ważny tylko przez 60 sekund.
+When running the project for the first time, no `Token` exists. For this reason, the configuration file must include a `code` field with the code from the OAuth2 Authorization Code Flow. Remember that this code is only valid for 60 seconds.
 
-## Uruchomienie
+## Running
 
-### Lokalny serwer deweloperski
+### Local Development Server
 
-Projekt oferuje Dockerfile, który uruchamia lokalny serwer deweloperski na `localhost:8080` w celu testowania funkcjonalności demo. Zmiany w plikach automatycznie aktualizują lokalny serwer, gdy kontener jest uruchomiony.
+The project offers a Dockerfile that runs a local development server at `localhost:8080` to test the demo functionalities. File changes will automatically update the local server when the container is running.
 
-#### Uruchomienie serwera z Docker
+#### Running the Server with Docker
 
 ```shell
 docker-compose up
 ```
 
-#### Uruchomienie serwera z przebudową obrazu Docker
+#### Running the Server with Docker Image Rebuild
 
 ```shell
 docker-compose up --build
 ```
 
-## Struktura projektu
+## Project Structure
 
 ```
 demo_otodom-api/
-├── src/                    # Kod źródłowy
-│   ├── Api/               # Klasy API
-│   ├── Model/             # Modele danych
-│   ├── Repository/        # Repozytoria
-│   └── Service/           # Serwisy biznesowe
-├── examples/               # Przykłady użycia
-├── tests/                 # Testy jednostkowe
-├── data/                  # Dane testowe
-└── config.json.example    # Przykładowa konfiguracja
+├── src/                    # Source code
+│   ├── Api/               # API classes
+│   ├── Model/             # Data models
+│   ├── Repository/        # Repositories
+│   └── Service/           # Business services
+├── examples/               # Usage examples
+├── tests/                 # Unit tests
+├── data/                  # Test data
+└── config.json.example    # Example configuration
 ```
 
-## Przykłady użycia
+## Usage Examples
 
-W folderze `/examples` znajdują się pliki pokazujące przykładowe użycie narzędzi dostępnych w tym repozytorium:
+In the `/examples` folder there are files showing example usage of the tools available in this repository:
 
-- `initialize.php` - inicjalizacja serwisu
-- `syncMetadata.php` - synchronizacja metadanych
-- `helpers.php` - funkcje pomocnicze
+- `initialize.php` - service initialization
+- `syncMetadata.php` - metadata synchronization
+- `helpers.php` - helper functions
 
-## Testy
+## Testing
 
-Uruchomienie testów jednostkowych:
+Running unit tests:
 
 ```bash
 composer test
 ```
 
-lub bezpośrednio:
+or directly:
 
 ```bash
 phpunit
 ```
 
-## Licencja
+## License
 
-Projekt jest dostępny na licencji MIT. Szczegóły znajdują się w pliku `LICENSE.md`.
+The project is available under the MIT license. Details can be found in the `LICENSE.md` file.
